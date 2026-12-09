@@ -6,41 +6,11 @@ import {defineConfig} from 'vite';
 import type {Connect} from 'vite';
 
 const CHEMICAL_BASE = '/chemical';
+const CHEMICAL_DEV_SERVER = 'http://localhost:5173';
 
-const MIME_TYPES: Record<string, string> = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.gif': 'image/gif',
-  '.ico': 'image/x-icon',
-  '.mp4': 'video/mp4',
-  '.webm': 'video/webm',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
-  '.ttf': 'font/ttf',
-  '.txt': 'text/plain; charset=utf-8',
-  '.map': 'application/json; charset=utf-8',
-};
-
-function sendFile(res: Parameters<Connect.NextHandleFunction>[1], filePath: string): void {
-  res.setHeader(
-    'Content-Type',
-    MIME_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
-  );
-  fs.createReadStream(filePath).pipe(res);
-}
-
-// Serve the pre-built International SPA for /chemical and all its client-side
-// routes. Without this, Vite's SPA fallback would return the Group site's
-// index.html and a refresh on /chemical/products would lose the app.
-function chemicalSpaFallback(rootDir: string): Connect.NextHandleFunction {
+// `vite preview` does not run the chemical dev server, so serve the built
+// chemical app and fall back to its index.html for client-side routes.
+function chemicalPreviewFallback(): Connect.NextHandleFunction {
   return (req, res, next) => {
     const url = (req.url || '').split('?')[0];
 
@@ -56,18 +26,14 @@ function chemicalSpaFallback(rootDir: string): Connect.NextHandleFunction {
       return;
     }
 
+    const rootDir = path.resolve(import.meta.dirname, 'dist/chemical');
     const relative = decodeURIComponent(url.slice(CHEMICAL_BASE.length + 1));
     const candidate = path.resolve(rootDir, relative);
     const inside =
       candidate === rootDir || candidate.startsWith(`${rootDir}${path.sep}`);
 
-    if (!inside) {
+    if (inside && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
       next();
-      return;
-    }
-
-    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
-      sendFile(res, candidate);
       return;
     }
 
@@ -77,44 +43,22 @@ function chemicalSpaFallback(rootDir: string): Connect.NextHandleFunction {
       return;
     }
 
-    sendFile(res, indexFile);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    fs.createReadStream(indexFile).pipe(res);
   };
 }
 
 export default defineConfig(() => {
   return {
+    // Keep the Group client optimizer cache separate from the chemical app.
+    cacheDir: path.resolve(import.meta.dirname, 'node_modules/.vite-client'),
     plugins: [
       react(),
       tailwindcss(),
       {
-        name: 'chemical-spa-fallback',
-        configureServer(server) {
-          server.middlewares.use(
-            chemicalSpaFallback(path.resolve(import.meta.dirname, 'src/chemical')),
-          );
-        },
+        name: 'chemical-preview-fallback',
         configurePreviewServer(server) {
-          server.middlewares.use(
-            chemicalSpaFallback(path.resolve(import.meta.dirname, 'dist/chemical')),
-          );
-        },
-      },
-      // Copies the pre-built International app into the production bundle.
-      {
-        name: 'copy-chemical-build',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(import.meta.dirname, 'dist');
-          const chemicalDir = path.resolve(import.meta.dirname, 'src/chemical');
-          if (fs.existsSync(distDir) && fs.existsSync(chemicalDir)) {
-            fs.cpSync(chemicalDir, path.resolve(distDir, 'chemical'), {
-              recursive: true,
-              force: true,
-            });
-          }
+          server.middlewares.use(chemicalPreviewFallback());
         },
       },
       // Copies src/assets into dist/ so root-relative URLs like
@@ -148,8 +92,14 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
-      // The International app mounted at /chemical calls /api/international.
       proxy: {
+        // International app source lives in src/chemical and runs on :5173.
+        '/chemical': {
+          target: CHEMICAL_DEV_SERVER,
+          changeOrigin: true,
+          ws: true,
+        },
+        // The International app calls /api/international.
         '/api': {
           target: 'http://localhost:8080',
           changeOrigin: true,
