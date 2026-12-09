@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:chemical": "node scripts/build-chemical.mjs",
+    "build:chemical:watch": "node scripts/build-chemical.mjs --watch"
   },
   "dependencies": {
     "framer-motion": "^11.11.0",

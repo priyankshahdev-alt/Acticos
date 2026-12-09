@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import useMotionEnabled from '@/hooks/useMotionEnabled';
+import { asset } from '@/utils/assets';
 
 export default function HeroVideo({
-  src = '/videos/hero-cosmetic.mp4',
-  poster = '/images/hero/hero-cosmetic-poster.webp',
+  src = asset('/videos/hero-cosmetic.mp4'),
+  poster = asset('/images/hero/hero-cosmetic-poster.webp'),
   className = '',
 }) {
   const reduce = !useMotionEnabled();

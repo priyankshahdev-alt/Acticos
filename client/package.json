@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "predev": "npm run build:chemical",
+    "build:chemical": "npm --prefix ../international/apps/web run build:chemical",
+    "watch:chemical": "npm --prefix ../international/apps/web run build:chemical:watch",
+    "build": "npm run build:chemical && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
