@@ -10,6 +10,7 @@ interface DivisionCardProps {
 
 export function DivisionCard({ division, cardIndex }: DivisionCardProps) {
   const [imgError, setImgError] = useState(false);
+  const isInternal = division.websiteUrl.startsWith('/');
 
   return (
     <motion.article
@@ -79,8 +80,8 @@ export function DivisionCard({ division, cardIndex }: DivisionCardProps) {
         <div className="flex items-center justify-between gap-4">
           <a
             href={division.websiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={isInternal ? undefined : '_blank'}
+            rel={isInternal ? undefined : 'noopener noreferrer'}
             aria-label={`Visit ${division.brandPrefix} ${division.title} website`}
             className={`inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 before:absolute before:inset-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050706] ${division.ctaBgClass}`}
           >

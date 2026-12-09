@@ -12,7 +12,8 @@ export default function Seo({ title, description, path = '', jsonLd, noindex = f
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}`;
     const desc = description || 'High-performance specialty ingredients for personal care and cosmetic formulations.';
-    const url = `${SITE.url}${path}`;
+    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    const url = `${SITE.url}${base}${path}`;
     document.title = fullTitle;
     setMeta('name', 'description', desc);
     setMeta('name', 'robots', noindex ? 'noindex,nofollow' : 'index,follow');

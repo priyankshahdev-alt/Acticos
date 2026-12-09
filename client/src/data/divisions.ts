@@ -48,7 +48,7 @@ export const DIVISIONS: DivisionItem[] = [
     glowClass: 'group-hover:ring-[#C8FF63]/50',
     ctaBgClass: CTA_CLASS,
     ctaLabel: 'Visit website',
-    websiteUrl: 'https://acticosinternational.com/',
+    websiteUrl: '/chemical/',
     websiteDomain: 'acticosinternational.com',
     headlineStat: '24 Countries',
     headlineStatLabel: 'Verified manufacturing & freight sourcing corridors',

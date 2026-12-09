@@ -1,6 +1,7 @@
 import ProductThumb from './ProductThumb';
 import { getApplicationMedia, getProductApplication } from '@/config/applicationMedia';
 import { cloudinaryImage } from '@/utils/images';
+import { asset } from '@/utils/assets';
 
 export default function ApplicationVisual({ application, product, className = '', priority = false, showLabel = false }) {
   const app = application || getProductApplication(product);
@@ -11,8 +12,8 @@ export default function ApplicationVisual({ application, product, className = ''
     return <div className={`h-full w-full bg-gradient-to-br from-navy-900 via-navy-800 to-electric ${className}`} aria-hidden="true" />;
   }
 
-  const image = app.imageUrl ? cloudinaryImage(app.imageUrl, 1200, 800) : `/images/applications/${app.slug}.webp`;
-  const small = app.imageUrl ? cloudinaryImage(app.imageUrl, 600, 400) : `/images/applications/${app.slug}-sm.webp`;
+  const image = app.imageUrl ? cloudinaryImage(app.imageUrl, 1200, 800) : asset(`/images/applications/${app.slug}.webp`);
+  const small = app.imageUrl ? cloudinaryImage(app.imageUrl, 600, 400) : asset(`/images/applications/${app.slug}-sm.webp`);
 
   return (
     <div className={`relative h-full w-full overflow-hidden bg-navy-900 ${className}`}>

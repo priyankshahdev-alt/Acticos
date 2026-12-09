@@ -1,7 +1,9 @@
+import { asset } from '@/utils/assets';
+
 const HEIGHTS = { sm: 'h-7', md: 'h-10', lg: 'h-12', xl: 'h-16' };
 
 export default function Logo({ className = '', variant = 'light', size = 'md' }) {
-  const src = variant === 'dark' ? '/acticos-logo.png' : '/acticos-logo-light.png';
+  const src = variant === 'dark' ? asset('/acticos-logo.png') : asset('/acticos-logo-light.png');
   return (
     <img
       src={src}
