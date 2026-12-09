@@ -1,0 +1,41 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "acticos-api",
+	"main": "src/worker.js",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"nodejs_compat_populate_process_env"
+	],
+	"workers_dev": true,
+	"routes": [
+		{
+			"pattern": "api.acticosinfotech.com",
+			"custom_domain": true
+		}
+	],
+	// Cloudflare Email Sending. Onboard acticosinfotech.com first at:
+	//   Dashboard -> Compute -> Email Service -> Email Sending -> Onboard Domain
+	"send_email": [
+		{
+			"name": "EMAIL"
+		}
+	],
+	"vars": {
+		"NODE_ENV": "production",
+		"CLIENT_ORIGIN": "https://acticosinfotech.com,https://www.acticosinfotech.com",
+		"MAIL_FROM": "no-reply@acticosinfotech.com",
+		"OWNER_EMAIL": "hello@acticosinfotech.com",
+		"ADMIN_EMAIL": "admin@acticosinfotech.com"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "acticos-db",
+			"database_id": "be0f80bc-2fba-4863-bce7-6f26130bca41"
+		}
+	]
+}

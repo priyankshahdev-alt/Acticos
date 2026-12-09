@@ -1,0 +1,43 @@
+{
+  "name": "acticos-merged-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Single merged API server for Acticos Infotech, Acticos International and ACTICOS Sports & Events.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node --import tsx src/index.ts",
+    "migrate": "node --import tsx scripts/migrate.mjs",
+    "seed:admin": "node --import tsx scripts/seed-admin.mjs",
+    "import:d1": "node --import tsx scripts/import-d1.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1185.0",
+    "@hono/zod-validator": "^0.4.0",
+    "@neon/realtime": "^0.2.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.38.0",
+    "express": "^5.1.0",
+    "hono": "^4.6.13",
+    "jose": "^5.9.6",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1",
+    "tsx": "^4.19.2",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pg": "^8.11.10",
+    "drizzle-kit": "^0.31.0",
+    "typescript": "^5.7.0"
+  }
+}

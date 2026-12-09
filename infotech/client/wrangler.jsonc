@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "acticos-web",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "acticosinfotech.com", "custom_domain": true },
+    { "pattern": "www.acticosinfotech.com", "custom_domain": true }
+  ],
+  // Static site: Vite builds to ./dist and Cloudflare serves it as Workers Assets.
+  // worker.mjs runs first so it can redirect www/http to the canonical URL.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // React Router is client-side, so unknown paths return index.html
+    // and deep links like /team or /newsroom resolve correctly.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  }
+}

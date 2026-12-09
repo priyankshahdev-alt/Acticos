@@ -1,0 +1,11 @@
+﻿{
+  "private": true,
+  "scripts": {
+    "neon:deploy": "neon deploy --update-existing",
+    "neon:env": "neon env pull --service postgres --service realtime"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.17",
+    "@neon/env": "^2.1.20"
+  }
+}
