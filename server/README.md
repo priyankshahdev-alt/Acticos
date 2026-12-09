@@ -6,7 +6,7 @@ one Neon Postgres database.
 | Mount | Original project | Database schema |
 |---|---|---|
 | `/api/infotech` | `infotech/server` | `infotech` |
-| `/api/international` | `international/apps/api` | `international` |
+| `/api/international` | International (merged module, was `international/apps/api`) | `international` |
 | `/api/sports` | `sports/server` | `sports` |
 | `/api/admin` | new unified admin SSO | `admin` |
 | `/api/health` | aggregate health | — |
@@ -91,18 +91,17 @@ psql "$DATABASE_URL_UNPOOLED" \
   -f sports-data.sql
 ```
 
-### Infotech and International (Cloudflare D1)
+### Infotech (Cloudflare D1) and International catalogue SQL
 
 ```bash
-# From the original project folders
+# Infotech keeps its original D1 export flow
 npx wrangler d1 export acticos-db --remote --output=infotech-d1.sql
-npx wrangler d1 export acticos-prod --remote \
-  --config international/apps/api/wrangler.jsonc \
-  --output=international-d1.sql
-
-# Import into the unified database
 node --import tsx scripts/import-d1.mjs --file infotech-d1.sql --schema infotech
-node --import tsx scripts/import-d1.mjs --file international-d1.sql --schema international
+
+# International catalogue (moved with the client)
+node --import tsx scripts/import-d1.mjs \
+  --file ../client/src/chemical/data/products.sql \
+  --schema international
 ```
 
 The importer reads the dump's own `CREATE TABLE` definitions so column order is
@@ -157,7 +156,5 @@ original D1 database IDs and helper scripts are preserved in `reference/`.
 2. The D1 exports have been imported.
 3. Update the workspace scripts:
    - `sports/package.json` — remove `--prefix server` entries.
-   - `international/package.json` — remove `apps/api` from `workspaces` and the
-     API scripts.
-4. Delete `infotech/server`, `international/apps/api`, `sports/server`.
+4. Delete `infotech/server` and `sports/server`.
 5. Delete `server/reference/` once the D1 export is no longer needed.

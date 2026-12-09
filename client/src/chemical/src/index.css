@@ -1,0 +1,73 @@
+@import "tailwindcss" source(none);
+
+/* Scan only the International app sources for this stylesheet. */
+@source "./**/*.js";
+@source "./**/*.jsx";
+
+@theme {
+  --color-navy-950: #171717;
+  --color-navy-900: #212121;
+  --color-navy-800: #2b2b2b;
+  --color-navy-700: #383838;
+  --color-navy-600: #4a4a4a;
+
+  --color-electric: #3f7024;
+  --color-electric-600: #35651f;
+  --color-electric-300: #86b363;
+
+  --color-cyan: #6faf42;
+  --color-cyan-300: #9ccb78;
+
+  --color-mist: #f7f6f2;
+  --color-mist-200: #e7e4dc;
+  --color-mist-400: #a6ada3;
+  --color-mist-600: #5f675c;
+
+  --color-ink: #2b2b2b;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-lift: 0 1px 0 rgba(43, 43, 43, 0.04), 0 12px 32px -12px rgba(43, 43, 43, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(111, 175, 66, 0.35), 0 16px 48px -16px rgba(78, 138, 46, 0.5);
+
+  --container-page: 1280px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 2px solid #6FAF42; outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: #4E8A2E; color: white; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .section { @apply py-20 md:py-28; }
+  .h-display { @apply font-display text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-[5rem]; }
+  .h-section { @apply font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-[2.9rem]; }
+  .lead { @apply max-w-[62ch] text-lg leading-relaxed text-mist-600; }
+  .lead-dark { @apply max-w-[62ch] text-lg leading-relaxed text-white/70; }
+  .hairline { @apply border border-ink/10; }
+  .field { @apply w-full rounded-lg border border-ink/15 bg-white px-4 py-3 text-base text-ink placeholder:text-mist-400 transition focus:border-electric focus:outline-none focus:ring-4 focus:ring-electric/15; }
+  .field-error { @apply border-red-500 focus:border-red-500 focus:ring-red-500/15; }
+  .grid-bg {
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: #fff; color: #212121; padding: 8px 14px; border-radius: 8px; }
+.skip-link:focus { left: 8px; }
+
+@keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.skeleton { background: linear-gradient(90deg, #E4E7E2 25%, #F4F6F2 37%, #E4E7E2 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; }
+
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.thumb-float { animation: floaty 6s ease-in-out infinite; }
+
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+}

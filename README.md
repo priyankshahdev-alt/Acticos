@@ -8,14 +8,17 @@ This repository now contains two new top-level folders:
 - **`admin/`** — one React/Vite console with a single sign-on across all three
   projects.
 
-The original projects remain in place:
+The International public site now lives inside the Group client at
+`client/src/chemical` and is served at `/chemical`.
+
+Current layout:
 
 ```text
+client/            Group site + International app (client/src/chemical, /chemical)
 infotech/          public site + original server/
-international/     public site + original apps/api/
 sports/            public site + original server/
-server/            NEW merged API
-admin/             NEW unified admin
+server/            merged API
+admin/             unified admin
 ```
 
 ## API namespaces
@@ -40,6 +43,10 @@ npm run dev                 # http://localhost:8080
 cd ../admin
 npm install
 npm run dev                 # http://localhost:5174
+
+cd ../client
+npm install
+npm run dev                 # http://localhost:3000 (International at /chemical)
 ```
 
 The default admin comes from `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` in
@@ -61,7 +68,9 @@ The default admin comes from `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` in
 - [ ] Import the real D1 exports and the Sports Postgres dump (needs
       credentials).
 - [ ] Point the three frontends at the namespaced API and deploy.
-- [ ] Delete the original `infotech/server`, `international/apps/api` and
-      `sports/server` folders after verification.
+- [x] International public site moved to `client/src/chemical` and served at
+      `/chemical`; original `international/` folder removed.
+- [ ] Delete the original `infotech/server` and `sports/server` folders after
+      verification.
 
 See `server/README.md` and `admin/README.md` for details.
