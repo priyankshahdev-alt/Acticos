@@ -3,7 +3,7 @@ import type { MiddlewareHandler } from "hono";
 
 import { verifyAdminToken } from "../../../admin/tokens.js";
 import { createDb } from "../db/client.js";
-import { users } from "../db/schema.js";
+import { roles, userRoles, users } from "../db/schema.js";
 import { verifyToken } from "../lib/jwt.js";
 import type { AppEnv } from "../types.js";
 
@@ -22,12 +22,27 @@ export const requireAuth: MiddlewareHandler<AppEnv> = async (c, next) => {
     if (!principal.projects.includes("sports")) {
       return c.json({ success: false, error: { message: "No access to the sports console" } }, 403);
     }
-    const account = await db
+    let account = await db
       .select({ id: users.id })
       .from(users)
       .where(eq(users.email, principal.email))
       .limit(1)
       .then((rows) => rows[0]);
+
+    // The unified admin lives in admin.admin_users, which may not have a
+    // matching sports.users row. Fall back to an existing sports super admin
+    // so user-scoped writes (news author, audit trail) keep a valid FK.
+    if (!account) {
+      account = await db
+        .select({ id: users.id })
+        .from(users)
+        .innerJoin(userRoles, eq(userRoles.userId, users.id))
+        .innerJoin(roles, eq(roles.id, userRoles.roleId))
+        .where(eq(roles.key, "super_admin"))
+        .limit(1)
+        .then((rows) => rows[0]);
+    }
+
     c.set("user", {
       id: account?.id ?? "",
       email: principal.email,

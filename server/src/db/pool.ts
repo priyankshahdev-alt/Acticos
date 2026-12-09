@@ -6,6 +6,25 @@ const { Pool } = pg;
 
 let pool: pg.Pool | null = null;
 
+/**
+ * Neon's pooled endpoint (PgBouncer) rejects the `options` startup parameter
+ * used below to pin the search_path, so a pooled URL cannot be used here.
+ * The direct endpoint shares the same credentials; swapping the host back is
+ * enough to keep a single DATABASE_URL working.
+ */
+function directConnectionString(raw: string): string {
+  if (!raw) return raw;
+  try {
+    const url = new URL(raw);
+    if (url.hostname.includes("-pooler.")) {
+      url.hostname = url.hostname.replace("-pooler.", ".");
+    }
+    return url.toString();
+  } catch {
+    return raw;
+  }
+}
+
 export function getPool(): pg.Pool {
   if (pool) return pool;
 
@@ -15,7 +34,7 @@ export function getPool(): pg.Pool {
 
   const max = Number(process.env.DB_POOL_MAX ?? 10);
   pool = new Pool({
-    connectionString: env.databaseUrlUnpooled || env.databaseUrl,
+    connectionString: directConnectionString(env.databaseUrlUnpooled || env.databaseUrl),
     max: Number.isFinite(max) && max > 0 ? max : 10,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 15_000,

@@ -3,7 +3,10 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SITE_URL = "https://acticossportsandevents.com";
-const API_BASE = process.env.SITEMAP_API_BASE ?? process.env.VITE_API_URL ?? "http://localhost:8790";
+// The merged API mounts sports under /api/sports on :8080.
+const API_ROOT = (
+  process.env.SITEMAP_API_URL ?? process.env.SITEMAP_API_BASE ?? "http://localhost:8080/api/sports"
+).replace(/\/+$/, "");
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outputPath = resolve(__dirname, "../public/sitemap.xml");
@@ -40,7 +43,7 @@ const staticRoutes = [
 
 async function fetchList(path) {
   try {
-    const response = await fetch(`${API_BASE}${path}`, { headers: { accept: "application/json" } });
+    const response = await fetch(`${API_ROOT}${path}`, { headers: { accept: "application/json" } });
     if (!response.ok) return [];
     const payload = await response.json();
     return Array.isArray(payload?.data) ? payload.data : [];
@@ -65,10 +68,10 @@ const today = new Date().toISOString().slice(0, 10);
 for (const route of staticRoutes) add(urls, route, today);
 
 const [tournaments, leagues, news, events] = await Promise.all([
-  fetchList("/api/tournaments"),
-  fetchList("/api/leagues"),
-  fetchList("/api/news"),
-  fetchList("/api/events"),
+  fetchList("/tournaments"),
+  fetchList("/leagues"),
+  fetchList("/news"),
+  fetchList("/events"),
 ]);
 
 for (const tournament of tournaments) add(urls, tournament?.slug ? `/tournaments/${tournament.slug}` : null, today);

@@ -93,7 +93,9 @@ export function Shell() {
 
         {resource?.custom === "overview" && <InfotechOverview token={token} />}
         {resource?.custom === "stats" && <StatsPage resource={resource} token={token} />}
-        {resource && !resource.custom && <ResourcePage resource={resource} token={token} />}
+        {resource && resource.custom !== "overview" && resource.custom !== "stats" && (
+          <ResourcePage resource={resource} token={token} />
+        )}
       </main>
     </div>
   );

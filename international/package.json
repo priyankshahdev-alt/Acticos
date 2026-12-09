@@ -3,6 +3,7 @@
   "private": true,
   "workspaces": ["apps/web", "apps/api"],
   "scripts": {
+    "dev": "npm run dev:web",
     "dev:web": "npm run dev -w apps/web",
     "dev:api": "wrangler dev --config apps/api/wrangler.jsonc --local --port 8787",
     "build:web": "npm run build -w apps/web",

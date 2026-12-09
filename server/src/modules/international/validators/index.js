@@ -47,7 +47,7 @@ export const productListQuery = z.object({
   fn: z.string().max(100).optional(),
   sort: z.enum(['name-asc', 'name-desc', 'newest']).default('name-asc'),
   page: z.coerce.number().int().min(1).default(1),
-  pageSize: z.coerce.number().int().min(1).max(60).default(12),
+  pageSize: z.coerce.number().int().min(1).max(200).default(12),
   status: z.enum(['DRAFT', 'PUBLISHED']).optional(),
 });
 

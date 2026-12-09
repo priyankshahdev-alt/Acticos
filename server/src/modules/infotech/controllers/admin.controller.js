@@ -317,7 +317,7 @@ export const AdminController = {
       await putObject(key, buffer, contentType);
       res.status(201).json({
         success: true,
-        data: { key, url: `/api/media/${key}` },
+        data: { key, url: `/api/infotech/media/${key}` },
       });
     } catch (err) {
       next(err);
@@ -350,7 +350,8 @@ export const AdminController = {
         'address3Label',
         'address3',
       ];
-      const incoming = req.body?.settings;
+      // Accept either { settings: {...} } or a flat { key: value } object.
+      const incoming = req.body?.settings ?? req.body;
       if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
         throw badRequest('A settings object is required.');
       }

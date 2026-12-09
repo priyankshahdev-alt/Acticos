@@ -70,7 +70,7 @@ newsRoutes.post(
         imageUrl: payload.imageUrl ?? null,
         published: payload.published,
         publishedAt: payload.publishedAt ?? nowIso(),
-        authorId: user.id,
+        authorId: user.id || null,
       })
       .returning();
 
