@@ -1,9 +1,9 @@
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import ProductCard from '@/components/ProductCard';
-import { EmptyState, Loading } from '@/components/States';
-import Button from '@/components/Button';
-import Reveal from '@/animations/Reveal';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import ProductCard from '@chemical/components/ProductCard';
+import { EmptyState, Loading } from '@chemical/components/States';
+import Button from '@chemical/components/Button';
+import Reveal from '@chemical/animations/Reveal';
 
 const pickFeatured = (products) => {
   const seen = new Set();

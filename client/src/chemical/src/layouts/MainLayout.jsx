@@ -3,13 +3,13 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import Header from './Header';
 import Footer from './Footer';
-import ErrorBoundary from '@/components/ErrorBoundary';
-import ScrollProgress from '@/components/ScrollProgress';
-import QuickViewDrawer from '@/components/QuickViewDrawer';
-import CompareBar from '@/components/CompareBar';
-import CompareDialog from '@/components/CompareDialog';
-import { ProductActionsProvider } from '@/providers/ProductActionsProvider';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
+import ErrorBoundary from '@chemical/components/ErrorBoundary';
+import ScrollProgress from '@chemical/components/ScrollProgress';
+import QuickViewDrawer from '@chemical/components/QuickViewDrawer';
+import CompareBar from '@chemical/components/CompareBar';
+import CompareDialog from '@chemical/components/CompareDialog';
+import { ProductActionsProvider } from '@chemical/providers/ProductActionsProvider';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
 import { useEffect } from 'react';
 
 const PageLoading = () => (

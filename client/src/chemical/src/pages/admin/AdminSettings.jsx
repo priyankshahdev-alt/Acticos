@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { admin } from '@/services/admin';
-import Button from '@/components/Button';
+import { useAuth } from '@chemical/hooks/useAuth';
+import { admin } from '@chemical/services/admin';
+import Button from '@chemical/components/Button';
 
 const blank = { currentPassword: '', newPassword: '', confirmPassword: '' };
 

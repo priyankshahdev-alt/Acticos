@@ -1,9 +1,9 @@
 import { motion } from 'motion/react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
-import HeroVideo from '@/components/HeroVideo';
-import AnimatedWords from '@/animations/AnimatedWords';
-import useParallax from '@/animations/useParallax';
-import Button from '@/components/Button';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
+import HeroVideo from '@chemical/components/HeroVideo';
+import AnimatedWords from '@chemical/animations/AnimatedWords';
+import useParallax from '@chemical/animations/useParallax';
+import Button from '@chemical/components/Button';
 
 export default function Hero() {
   const reduce = !useMotionEnabled();

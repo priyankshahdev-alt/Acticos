@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { NAV, SITE } from '@/config/site';
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import Logo from '@/components/Logo';
+import { NAV, SITE } from '@chemical/config/site';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import Logo from '@chemical/components/Logo';
 
 export default function Footer() {
   const { data: categories } = useAsync(() => catalogue.categories(), []);

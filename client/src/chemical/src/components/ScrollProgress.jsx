@@ -1,5 +1,5 @@
 import { motion, useScroll, useSpring } from 'motion/react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
 
 export default function ScrollProgress() {
   const reduce = !useMotionEnabled();

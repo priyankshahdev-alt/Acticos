@@ -1,7 +1,7 @@
 import ProductThumb from './ProductThumb';
-import { getApplicationMedia, getProductApplication } from '@/config/applicationMedia';
-import { cloudinaryImage } from '@/utils/images';
-import { asset } from '@/utils/assets';
+import { getApplicationMedia, getProductApplication } from '@chemical/config/applicationMedia';
+import { cloudinaryImage } from '@chemical/utils/images';
+import { asset } from '@chemical/utils/assets';
 
 export default function ApplicationVisual({ application, product, className = '', priority = false, showLabel = false }) {
   const app = application || getProductApplication(product);

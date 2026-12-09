@@ -1,12 +1,12 @@
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import PageHero from '@/components/PageHero';
-import { Loading, ErrorState } from '@/components/States';
-import Reveal from '@/animations/Reveal';
-import GsapRevealGrid from '@/animations/GsapRevealGrid';
-import Seo from '@/components/Seo';
-import Button from '@/components/Button';
-import SolutionCard from '@/components/SolutionCard';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import PageHero from '@chemical/components/PageHero';
+import { Loading, ErrorState } from '@chemical/components/States';
+import Reveal from '@chemical/animations/Reveal';
+import GsapRevealGrid from '@chemical/animations/GsapRevealGrid';
+import Seo from '@chemical/components/Seo';
+import Button from '@chemical/components/Button';
+import SolutionCard from '@chemical/components/SolutionCard';
 
 export default function Solutions() {
   const { data, loading, error, reload } = useAsync(() => catalogue.solutions(), []);

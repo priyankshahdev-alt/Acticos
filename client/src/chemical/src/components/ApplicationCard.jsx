@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import ApplicationVisual from './ApplicationVisual';
-import GsapImageParallax from '@/animations/GsapImageParallax';
+import GsapImageParallax from '@chemical/animations/GsapImageParallax';
 
 export default function ApplicationCard({ application, className = '' }) {
   const count = Number(application._count?.products || 0);

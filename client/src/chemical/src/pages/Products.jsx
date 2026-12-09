@@ -1,12 +1,12 @@
 import { useParams } from 'react-router-dom';
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import PageHero from '@/components/PageHero';
-import { Loading } from '@/components/States';
-import SceneCanvas from '@/animations/SceneCanvas';
-import CatalogueView from '@/components/CatalogueView';
-import Seo from '@/components/Seo';
-import Button from '@/components/Button';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import PageHero from '@chemical/components/PageHero';
+import { Loading } from '@chemical/components/States';
+import SceneCanvas from '@chemical/animations/SceneCanvas';
+import CatalogueView from '@chemical/components/CatalogueView';
+import Seo from '@chemical/components/Seo';
+import Button from '@chemical/components/Button';
 import ProductDetail from './ProductDetail';
 
 export default function Products() {

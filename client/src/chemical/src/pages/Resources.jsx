@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
-import { RESOURCE_TYPES } from '@/config/resources';
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import PageHero from '@/components/PageHero';
-import { EmptyState, ErrorState, Loading } from '@/components/States';
-import Reveal from '@/animations/Reveal';
-import { Stagger, StaggerItem } from '@/animations/Stagger';
-import Seo from '@/components/Seo';
+import { RESOURCE_TYPES } from '@chemical/config/resources';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import PageHero from '@chemical/components/PageHero';
+import { EmptyState, ErrorState, Loading } from '@chemical/components/States';
+import Reveal from '@chemical/animations/Reveal';
+import { Stagger, StaggerItem } from '@chemical/animations/Stagger';
+import Seo from '@chemical/components/Seo';
 
 const FAQS = [{ q: 'How do I request a sample?', a: 'Use the Request a Sample form and tell us the product and the application.' }];
 

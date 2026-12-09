@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
 import { SCENES, STATIC_TIME } from './engine';
 
 // Renders one scene. Pauses off-screen / hidden tab. Draws a single frame for reduced motion.

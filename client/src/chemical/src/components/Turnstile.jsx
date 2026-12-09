@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { TURNSTILE_KEY } from '@/config/site';
+import { TURNSTILE_KEY } from '@chemical/config/site';
 
 // Renders the Cloudflare Turnstile widget only when a site key is configured.
 export default function Turnstile({ onToken }) {

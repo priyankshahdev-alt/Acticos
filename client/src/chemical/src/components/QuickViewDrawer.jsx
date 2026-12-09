@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { useProductActions } from '@/providers/ProductActionsProvider';
+import { useProductActions } from '@chemical/providers/ProductActionsProvider';
 import CopyButton from './CopyButton';
 
 export default function QuickViewDrawer() {

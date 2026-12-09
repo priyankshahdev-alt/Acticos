@@ -1,11 +1,11 @@
-import PageHero from '@/components/PageHero';
-import EnquiryForm from '@/components/EnquiryForm';
-import Button from '@/components/Button';
-import Reveal from '@/animations/Reveal';
-import { Stagger, StaggerItem } from '@/animations/Stagger';
-import Seo from '@/components/Seo';
-import { contactFields } from '@/config/forms';
-import { SITE } from '@/config/site';
+import PageHero from '@chemical/components/PageHero';
+import EnquiryForm from '@chemical/components/EnquiryForm';
+import Button from '@chemical/components/Button';
+import Reveal from '@chemical/animations/Reveal';
+import { Stagger, StaggerItem } from '@chemical/animations/Stagger';
+import Seo from '@chemical/components/Seo';
+import { contactFields } from '@chemical/config/forms';
+import { SITE } from '@chemical/config/site';
 
 export default function Contact() {
   return (

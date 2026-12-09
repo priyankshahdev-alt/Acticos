@@ -4,12 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "dev:client": "vite --port=3000 --host=0.0.0.0",
-    "dev:chemical": "node scripts/chemical.mjs",
-    "build": "npm run build:client && npm run build:chemical",
-    "build:client": "vite build",
-    "build:chemical": "node scripts/chemical.mjs build",
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
@@ -33,10 +29,8 @@
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.4.21",
     "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
-    "tailwindcss3": "npm:tailwindcss@^3.4.17",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"
   }

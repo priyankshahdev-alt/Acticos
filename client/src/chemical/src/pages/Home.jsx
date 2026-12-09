@@ -1,14 +1,14 @@
-import Seo from '@/components/Seo';
-import Hero from '@/sections/Hero';
-import TrustStrip from '@/sections/TrustStrip';
-import PortfolioSection from '@/sections/PortfolioSection';
-import ApplicationsSection from '@/sections/ApplicationsSection';
-import WhySection from '@/sections/WhySection';
-import FeaturedProducts from '@/sections/FeaturedProducts';
-import TechnicalSupport from '@/sections/TechnicalSupport';
-import ResourcesSection from '@/sections/ResourcesSection';
-import FinalCta from '@/sections/FinalCta';
-import { SITE } from '@/config/site';
+import Seo from '@chemical/components/Seo';
+import Hero from '@chemical/sections/Hero';
+import TrustStrip from '@chemical/sections/TrustStrip';
+import PortfolioSection from '@chemical/sections/PortfolioSection';
+import ApplicationsSection from '@chemical/sections/ApplicationsSection';
+import WhySection from '@chemical/sections/WhySection';
+import FeaturedProducts from '@chemical/sections/FeaturedProducts';
+import TechnicalSupport from '@chemical/sections/TechnicalSupport';
+import ResourcesSection from '@chemical/sections/ResourcesSection';
+import FinalCta from '@chemical/sections/FinalCta';
+import { SITE } from '@chemical/config/site';
 
 export default function Home() {
   return (

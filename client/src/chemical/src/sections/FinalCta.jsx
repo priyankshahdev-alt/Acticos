@@ -1,7 +1,7 @@
-import Button from '@/components/Button';
-import SceneCanvas from '@/animations/SceneCanvas';
-import Reveal from '@/animations/Reveal';
-import useParallax from '@/animations/useParallax';
+import Button from '@chemical/components/Button';
+import SceneCanvas from '@chemical/animations/SceneCanvas';
+import Reveal from '@chemical/animations/Reveal';
+import useParallax from '@chemical/animations/useParallax';
 
 export default function FinalCta() {
   const canvasRef = useParallax({ from: -8, to: 8 });

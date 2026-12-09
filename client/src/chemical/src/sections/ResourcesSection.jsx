@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { RESOURCE_TYPES } from '@/config/resources';
-import Reveal from '@/animations/Reveal';
-import { Stagger, StaggerItem } from '@/animations/Stagger';
+import { RESOURCE_TYPES } from '@chemical/config/resources';
+import Reveal from '@chemical/animations/Reveal';
+import { Stagger, StaggerItem } from '@chemical/animations/Stagger';
 
 export default function ResourcesSection() {
   return (

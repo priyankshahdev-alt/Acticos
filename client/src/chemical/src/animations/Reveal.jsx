@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
 
 // Used sparingly: for headline blocks that introduce a section, not on every card.
 export default function Reveal({ children, delay = 0, y = 18, className = '', as = 'div', ...rest }) {

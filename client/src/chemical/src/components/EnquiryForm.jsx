@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import FormField from './FormField';
 import Turnstile from './Turnstile';
 import Button from './Button';
-import { request } from '@/services/api';
+import { request } from '@chemical/services/api';
 
 // Config-driven form used by contact / quote / sample / technical enquiry pages.
 export default function EnquiryForm({ fields, endpoint, submitLabel, initial = {}, multipart = false }) {

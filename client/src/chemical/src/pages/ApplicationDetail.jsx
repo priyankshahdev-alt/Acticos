@@ -1,14 +1,14 @@
 import { useParams } from 'react-router-dom';
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import PageHero from '@/components/PageHero';
-import ProductCard from '@/components/ProductCard';
-import ApplicationVisual from '@/components/ApplicationVisual';
-import { Loading, ErrorState, EmptyState } from '@/components/States';
-import Reveal from '@/animations/Reveal';
-import GsapImageParallax from '@/animations/GsapImageParallax';
-import Seo from '@/components/Seo';
-import Button from '@/components/Button';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import PageHero from '@chemical/components/PageHero';
+import ProductCard from '@chemical/components/ProductCard';
+import ApplicationVisual from '@chemical/components/ApplicationVisual';
+import { Loading, ErrorState, EmptyState } from '@chemical/components/States';
+import Reveal from '@chemical/animations/Reveal';
+import GsapImageParallax from '@chemical/animations/GsapImageParallax';
+import Seo from '@chemical/components/Seo';
+import Button from '@chemical/components/Button';
 
 export default function ApplicationDetail() {
   const { slug } = useParams();

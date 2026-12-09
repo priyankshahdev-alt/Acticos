@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { cloudinaryImage } from '@/utils/images';
+import { cloudinaryImage } from '@chemical/utils/images';
 
 export default function ImageLightbox({ src, alt = 'Image preview', onClose }) {
   useEffect(() => {

@@ -1,5 +1,5 @@
-import Reveal from '@/animations/Reveal';
-import { Stagger, StaggerItem } from '@/animations/Stagger';
+import Reveal from '@chemical/animations/Reveal';
+import { Stagger, StaggerItem } from '@chemical/animations/Stagger';
 
 const PILLARS = [
   { t: 'Quality', d: 'Specifications, documentation and supply requirements are part of the conversation from the start.' },

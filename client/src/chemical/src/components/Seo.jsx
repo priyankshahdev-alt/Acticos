@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SITE } from '@/config/site';
+import { SITE } from '@chemical/config/site';
 
 const setMeta = (attr, key, content) => {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -12,7 +12,7 @@ export default function Seo({ title, description, path = '', jsonLd, noindex = f
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}`;
     const desc = description || 'High-performance specialty ingredients for personal care and cosmetic formulations.';
-    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    const base = '/chemical';
     const url = `${SITE.url}${base}${path}`;
     document.title = fullTitle;
     setMeta('name', 'description', desc);

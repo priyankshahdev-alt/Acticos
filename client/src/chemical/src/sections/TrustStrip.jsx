@@ -1,4 +1,4 @@
-import { Stagger, StaggerItem } from '@/animations/Stagger';
+import { Stagger, StaggerItem } from '@chemical/animations/Stagger';
 
 const POINTS = [
   { t: 'Quality & Consistency', d: 'Reliable material, batch after batch.', i: <path d="M5 12.5 10 17.5 19 7" /> },

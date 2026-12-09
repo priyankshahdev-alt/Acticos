@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import { EmptyState, Loading } from '@/components/States';
-import Reveal from '@/animations/Reveal';
-import GsapRevealGrid from '@/animations/GsapRevealGrid';
-import ApplicationCard from '@/components/ApplicationCard';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import { EmptyState, Loading } from '@chemical/components/States';
+import Reveal from '@chemical/animations/Reveal';
+import GsapRevealGrid from '@chemical/animations/GsapRevealGrid';
+import ApplicationCard from '@chemical/components/ApplicationCard';
 
 export default function ApplicationsSection() {
   const { data: applications, loading, error } = useAsync(() => catalogue.applications(), []);

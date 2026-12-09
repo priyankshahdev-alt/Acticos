@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { useAuth } from '@/hooks/useAuth';
-import Logo from '@/components/Logo';
-import Button from '@/components/Button';
-import Seo from '@/components/Seo';
+import { useAuth } from '@chemical/hooks/useAuth';
+import Logo from '@chemical/components/Logo';
+import Button from '@chemical/components/Button';
+import Seo from '@chemical/components/Seo';
 
 export default function Login() {
   const { user, login } = useAuth();

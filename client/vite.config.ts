@@ -6,10 +6,48 @@ import {defineConfig} from 'vite';
 import type {Connect} from 'vite';
 
 const CHEMICAL_BASE = '/chemical';
-const CHEMICAL_DEV_SERVER = 'http://localhost:5173';
 
-// `vite preview` does not run the chemical dev server, so serve the built
-// chemical app and fall back to its index.html for client-side routes.
+function isFile(filePath: string): boolean {
+  return fs.existsSync(filePath) && fs.statSync(filePath).isFile();
+}
+
+// The International app is a second HTML entry in this same Vite project.
+// In dev, rewrite /chemical/* routes to /chemical/index.html so Vite serves
+// (and transforms) the HTML entry with HMR. Real files are left to Vite.
+function chemicalDevFallback(): Connect.NextHandleFunction {
+  return (req, res, next) => {
+    const url = (req.url || '').split('?')[0];
+
+    if (url === CHEMICAL_BASE) {
+      res.statusCode = 302;
+      res.setHeader('Location', `${CHEMICAL_BASE}/`);
+      res.end();
+      return;
+    }
+
+    if (!url.startsWith(`${CHEMICAL_BASE}/`)) {
+      next();
+      return;
+    }
+
+    const relative = decodeURIComponent(url.slice(CHEMICAL_BASE.length + 1));
+    const root = import.meta.dirname;
+
+    if (
+      isFile(path.join(root, 'chemical', relative)) ||
+      isFile(path.join(root, 'public', 'chemical', relative))
+    ) {
+      next();
+      return;
+    }
+
+    req.url = `${CHEMICAL_BASE}/index.html`;
+    next();
+  };
+}
+
+// `vite preview` serves the built dist. Real files are served by Vite; all
+// other /chemical/* routes fall back to the built chemical index.html.
 function chemicalPreviewFallback(): Connect.NextHandleFunction {
   return (req, res, next) => {
     const url = (req.url || '').split('?')[0];
@@ -32,13 +70,13 @@ function chemicalPreviewFallback(): Connect.NextHandleFunction {
     const inside =
       candidate === rootDir || candidate.startsWith(`${rootDir}${path.sep}`);
 
-    if (inside && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+    if (inside && isFile(candidate)) {
       next();
       return;
     }
 
     const indexFile = path.join(rootDir, 'index.html');
-    if (!fs.existsSync(indexFile)) {
+    if (!isFile(indexFile)) {
       next();
       return;
     }
@@ -50,13 +88,14 @@ function chemicalPreviewFallback(): Connect.NextHandleFunction {
 
 export default defineConfig(() => {
   return {
-    // Keep the Group client optimizer cache separate from the chemical app.
-    cacheDir: path.resolve(import.meta.dirname, 'node_modules/.vite-client'),
     plugins: [
       react(),
       tailwindcss(),
       {
-        name: 'chemical-preview-fallback',
+        name: 'chemical-spa-fallback',
+        configureServer(server) {
+          server.middlewares.use(chemicalDevFallback());
+        },
         configurePreviewServer(server) {
           server.middlewares.use(chemicalPreviewFallback());
         },
@@ -84,6 +123,15 @@ export default defineConfig(() => {
       dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(import.meta.dirname, '.'),
+        '@chemical': path.resolve(import.meta.dirname, 'src/chemical/src'),
+      },
+    },
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(import.meta.dirname, 'index.html'),
+          chemical: path.resolve(import.meta.dirname, 'chemical/index.html'),
+        },
       },
     },
     server: {
@@ -93,12 +141,6 @@ export default defineConfig(() => {
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
       proxy: {
-        // International app source lives in src/chemical and runs on :5173.
-        '/chemical': {
-          target: CHEMICAL_DEV_SERVER,
-          changeOrigin: true,
-          ws: true,
-        },
         // The International app calls /api/international.
         '/api': {
           target: 'http://localhost:8080',

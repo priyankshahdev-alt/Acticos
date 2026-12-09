@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
-import { asset } from '@/utils/assets';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
+import { asset } from '@chemical/utils/assets';
 
 export default function HeroVideo({
   src = asset('/videos/hero-cosmetic.mp4'),

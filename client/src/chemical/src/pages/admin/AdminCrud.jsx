@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { admin } from '@/services/admin';
-import { useAsync } from '@/hooks/useAsync';
-import { useAuth } from '@/hooks/useAuth';
-import { Loading, ErrorState, EmptyState } from '@/components/States';
-import ImageLightbox from '@/components/ImageLightbox';
-import Button from '@/components/Button';
-import { cloudinaryImage } from '@/utils/images';
+import { admin } from '@chemical/services/admin';
+import { useAsync } from '@chemical/hooks/useAsync';
+import { useAuth } from '@chemical/hooks/useAuth';
+import { Loading, ErrorState, EmptyState } from '@chemical/components/States';
+import ImageLightbox from '@chemical/components/ImageLightbox';
+import Button from '@chemical/components/Button';
+import { cloudinaryImage } from '@chemical/utils/images';
 
 const VISUALS = [
   ['preservative', 'Preservative'],

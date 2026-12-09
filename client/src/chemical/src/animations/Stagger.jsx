@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
 
 const EASE = [0.22, 1, 0.36, 1];
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useDebounce } from '@/hooks/useDebounce';
-import { catalogue } from '@/services/catalogue';
+import { useDebounce } from '@chemical/hooks/useDebounce';
+import { catalogue } from '@chemical/services/catalogue';
 
 export default function CatalogueSearch({ value, onChange }) {
   const [open, setOpen] = useState(false);

@@ -1,11 +1,11 @@
 import { useSearchParams } from 'react-router-dom';
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import PageHero from '@/components/PageHero';
-import EnquiryForm from '@/components/EnquiryForm';
-import Reveal from '@/animations/Reveal';
-import Seo from '@/components/Seo';
-import { quoteFields, sampleFields, technicalFields } from '@/config/forms';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import PageHero from '@chemical/components/PageHero';
+import EnquiryForm from '@chemical/components/EnquiryForm';
+import Reveal from '@chemical/animations/Reveal';
+import Seo from '@chemical/components/Seo';
+import { quoteFields, sampleFields, technicalFields } from '@chemical/config/forms';
 
 const CONFIG = {
   quote: { title: 'Request a Quote', text: 'Tell us what you need and we will respond with pricing and availability.', endpoint: '/enquiries/quote', submit: 'Submit Request', fields: quoteFields, path: '/request-quote' },

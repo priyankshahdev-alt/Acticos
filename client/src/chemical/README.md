@@ -1,6 +1,10 @@
 # Acticos International (`client/src/chemical`)
 
-The full International SPA, mounted by the Acticos Group client at `/chemical`.
+The full International SPA, served by the Acticos Group client at `/chemical`.
+
+This is **not a separate project**. It is a second HTML entry inside the same
+client Vite project (`client/chemical/index.html`) and uses the client root
+`package.json` / `node_modules`. One install, one Vite server, one build.
 
 ## Run
 
@@ -14,19 +18,30 @@ npm run dev
 - Group site: http://localhost:3000
 - International: http://localhost:3000/chemical/
 
-`npm run dev` starts two Vite servers: the Group client on `:3000` and this app
-on `:5173`. The Group server proxies `/chemical` (including websockets) to this
-app, so source edits hot reload.
+The single Vite server serves both entries and HMR works for this app too.
 
 ## Packages
 
-There is **no separate `package.json` or `node_modules`** here. This app uses
-the client root `package.json` and `client/node_modules`.
+There is no separate `package.json` or `node_modules` here.
 
-Its extra runtime packages (`gsap`, `react-router-dom`) and the Tailwind 3
-alias (`tailwindcss3`) are installed at the client root. The scripts in
-`client/scripts/` run the root Vite binary with this folder as the working
-directory, so Tailwind and PostCSS resolve this app's config.
+Everything is installed at the client root: React, Vite, `motion`, `gsap`,
+`react-router-dom`, and Tailwind CSS 4. This app uses the same Tailwind 4
+pipeline as the Group site; its colors/fonts/shadows are defined in
+`src/index.css` under `@theme`.
+
+Chemical source imports use the `@chemical/` alias (for example
+`@chemical/components/Button`), configured in `client/vite.config.ts`.
+
+## Layout
+
+```text
+client/
+  chemical/index.html          entry for /chemical
+  public/chemical/             logos, images, videos served at /chemical/*
+  src/chemical/src/            app source
+  src/chemical/data/           catalogue source + seed SQL
+  src/chemical/docs/           architecture notes
+```
 
 ## Build
 
@@ -36,10 +51,11 @@ From `client/`:
 npm run build
 ```
 
-Output:
+One Vite build produces:
 
-- `client/dist/` — Group site
-- `client/dist/chemical/` — International app
+- `client/dist/index.html` — Group site
+- `client/dist/chemical/index.html` — International app
+- `client/dist/assets/` — shared hashed JS/CSS
 
 ## Data
 
@@ -55,5 +71,5 @@ node --import tsx scripts/import-d1.mjs \
 
 ## API
 
-The app calls `/api/international` by default. The Group dev server proxies it
-to the merged API on `http://localhost:8080`.
+The app calls `/api/international` by default. The client Vite dev server
+proxies it to the merged API on `http://localhost:8080`.

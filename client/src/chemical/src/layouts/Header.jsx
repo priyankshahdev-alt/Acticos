@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { NAV } from '@/config/site';
-import { useScrolled } from '@/hooks/useHeaderState';
-import Logo from '@/components/Logo';
-import Button from '@/components/Button';
+import { NAV } from '@chemical/config/site';
+import { useScrolled } from '@chemical/hooks/useHeaderState';
+import Logo from '@chemical/components/Logo';
+import Button from '@chemical/components/Button';
 
 export default function Header() {
   const scrolled = useScrolled();

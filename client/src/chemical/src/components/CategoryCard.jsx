@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
-import SceneCanvas from '@/animations/SceneCanvas';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
+import SceneCanvas from '@chemical/animations/SceneCanvas';
 
 const EASE = [0.22, 1, 0.36, 1];
 

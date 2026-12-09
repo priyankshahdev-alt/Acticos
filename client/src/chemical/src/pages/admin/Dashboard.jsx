@@ -1,6 +1,6 @@
-import { admin } from '@/services/admin';
-import { useAsync } from '@/hooks/useAsync';
-import { ErrorState } from '@/components/States';
+import { admin } from '@chemical/services/admin';
+import { useAsync } from '@chemical/hooks/useAsync';
+import { ErrorState } from '@chemical/components/States';
 
 const Bars = ({ title, rows, empty = 'No data yet' }) => {
   const max = Math.max(1, ...rows.map((r) => r.value));

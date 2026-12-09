@@ -1,9 +1,9 @@
 import { Suspense, useEffect, useState } from 'react';
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '@/hooks/useAuth';
-import Logo from '@/components/Logo';
-import Seo from '@/components/Seo';
-import ErrorBoundary from '@/components/ErrorBoundary';
+import { useAuth } from '@chemical/hooks/useAuth';
+import Logo from '@chemical/components/Logo';
+import Seo from '@chemical/components/Seo';
+import ErrorBoundary from '@chemical/components/ErrorBoundary';
 
 export const ADMIN_NAV = [
   ['Dashboard', ''], ['Products', 'products'], ['Categories', 'categories'], ['Applications', 'applications'], ['Solutions', 'solutions'],

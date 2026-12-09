@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
 
 const styles = {
   primary: 'bg-electric text-white hover:bg-electric-600 shadow-[0_8px_24px_-8px_rgba(78,138,46,.7)]',

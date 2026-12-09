@@ -1,4 +1,4 @@
-import { asset } from '@/utils/assets';
+import { asset } from '@chemical/utils/assets';
 
 const HEIGHTS = { sm: 'h-7', md: 'h-10', lg: 'h-12', xl: 'h-16' };
 

@@ -1,8 +1,8 @@
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import CategoryCard from '@/components/CategoryCard';
-import { EmptyState, Loading } from '@/components/States';
-import Reveal from '@/animations/Reveal';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import CategoryCard from '@chemical/components/CategoryCard';
+import { EmptyState, Loading } from '@chemical/components/States';
+import Reveal from '@chemical/animations/Reveal';
 
 export default function PortfolioSection() {
   const { data: categories, loading, error } = useAsync(() => catalogue.categories(), []);

@@ -1,29 +1,29 @@
 import { lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import MainLayout from '@/layouts/MainLayout';
-import { AuthProvider } from '@/hooks/useAuth';
+import MainLayout from '@chemical/layouts/MainLayout';
+import { AuthProvider } from '@chemical/hooks/useAuth';
 
 const lz = (f) => lazy(f);
-const Home = lz(() => import('@/pages/Home'));
-const Products = lz(() => import('@/pages/Products'));
-const FindIngredient = lz(() => import('@/pages/FindIngredient'));
-const Applications = lz(() => import('@/pages/Applications'));
-const ApplicationDetail = lz(() => import('@/pages/ApplicationDetail'));
-const Solutions = lz(() => import('@/pages/Solutions'));
-const About = lz(() => import('@/pages/About'));
-const Resources = lz(() => import('@/pages/Resources'));
-const Contact = lz(() => import('@/pages/Contact'));
-const EnquiryPage = lz(() => import('@/pages/EnquiryPage'));
-const NotFound = lz(() => import('@/pages/NotFound'));
-const AdminLayout = lz(() => import('@/layouts/AdminLayout'));
-const Login = lz(() => import('@/pages/admin/Login'));
-const Dashboard = lz(() => import('@/pages/admin/Dashboard'));
-const AdminProducts = lz(() => import('@/pages/admin/AdminProducts'));
-const AdminCrud = lz(() => import('@/pages/admin/AdminCrud'));
-const AdminDocuments = lz(() => import('@/pages/admin/AdminDocuments'));
-const AdminInbox = lz(() => import('@/pages/admin/AdminTable').then((m) => ({ default: m.AdminInbox })));
-const AdminNote = lz(() => import('@/pages/admin/AdminTable').then((m) => ({ default: m.AdminNote })));
-const AdminSettings = lz(() => import('@/pages/admin/AdminSettings'));
+const Home = lz(() => import('@chemical/pages/Home'));
+const Products = lz(() => import('@chemical/pages/Products'));
+const FindIngredient = lz(() => import('@chemical/pages/FindIngredient'));
+const Applications = lz(() => import('@chemical/pages/Applications'));
+const ApplicationDetail = lz(() => import('@chemical/pages/ApplicationDetail'));
+const Solutions = lz(() => import('@chemical/pages/Solutions'));
+const About = lz(() => import('@chemical/pages/About'));
+const Resources = lz(() => import('@chemical/pages/Resources'));
+const Contact = lz(() => import('@chemical/pages/Contact'));
+const EnquiryPage = lz(() => import('@chemical/pages/EnquiryPage'));
+const NotFound = lz(() => import('@chemical/pages/NotFound'));
+const AdminLayout = lz(() => import('@chemical/layouts/AdminLayout'));
+const Login = lz(() => import('@chemical/pages/admin/Login'));
+const Dashboard = lz(() => import('@chemical/pages/admin/Dashboard'));
+const AdminProducts = lz(() => import('@chemical/pages/admin/AdminProducts'));
+const AdminCrud = lz(() => import('@chemical/pages/admin/AdminCrud'));
+const AdminDocuments = lz(() => import('@chemical/pages/admin/AdminDocuments'));
+const AdminInbox = lz(() => import('@chemical/pages/admin/AdminTable').then((m) => ({ default: m.AdminInbox })));
+const AdminNote = lz(() => import('@chemical/pages/admin/AdminTable').then((m) => ({ default: m.AdminNote })));
+const AdminSettings = lz(() => import('@chemical/pages/admin/AdminSettings'));
 
 export default function App() {
   return (

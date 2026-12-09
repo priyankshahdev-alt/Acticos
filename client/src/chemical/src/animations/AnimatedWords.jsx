@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
 
 // GSAP word-by-word reveal. Each line is masked so words rise into place.
 export default function AnimatedWords({ lines, className = '', as: Tag = 'h1' }) {

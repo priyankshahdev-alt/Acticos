@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
-import { getCategoryAccent } from '@/config/categoryAccents';
-import { cloudinaryImage } from '@/utils/images';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
+import { getCategoryAccent } from '@chemical/config/categoryAccents';
+import { cloudinaryImage } from '@chemical/utils/images';
 import ProductActions from './ProductActions';
 
 const EASE = [0.22, 1, 0.36, 1];

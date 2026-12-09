@@ -1,13 +1,13 @@
-import PageHero from '@/components/PageHero';
-import Seo from '@/components/Seo';
-import SceneCanvas from '@/animations/SceneCanvas';
-import Counter from '@/animations/Counter';
-import Reveal from '@/animations/Reveal';
-import { Stagger, StaggerItem } from '@/animations/Stagger';
-import Button from '@/components/Button';
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import { SITE } from '@/config/site';
+import PageHero from '@chemical/components/PageHero';
+import Seo from '@chemical/components/Seo';
+import SceneCanvas from '@chemical/animations/SceneCanvas';
+import Counter from '@chemical/animations/Counter';
+import Reveal from '@chemical/animations/Reveal';
+import { Stagger, StaggerItem } from '@chemical/animations/Stagger';
+import Button from '@chemical/components/Button';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import { SITE } from '@chemical/config/site';
 
 const BLOCKS = [
   { t: 'Our approach', d: 'We combine a focused specialty-ingredient portfolio with application-led technical support for personal care and cosmetic formulators.' },

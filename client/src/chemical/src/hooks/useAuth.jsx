@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { admin, tokenStore } from '@/services/admin';
+import { admin, tokenStore } from '@chemical/services/admin';
 
 const Ctx = createContext(null);
 export const useAuth = () => useContext(Ctx);

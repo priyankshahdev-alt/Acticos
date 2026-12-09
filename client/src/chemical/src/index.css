@@ -1,6 +1,38 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+
+/* Scan only the International app sources for this stylesheet. */
+@source "./**/*.js";
+@source "./**/*.jsx";
+
+@theme {
+  --color-navy-950: #171717;
+  --color-navy-900: #212121;
+  --color-navy-800: #2b2b2b;
+  --color-navy-700: #383838;
+  --color-navy-600: #4a4a4a;
+
+  --color-electric: #3f7024;
+  --color-electric-600: #35651f;
+  --color-electric-300: #86b363;
+
+  --color-cyan: #6faf42;
+  --color-cyan-300: #9ccb78;
+
+  --color-mist: #f7f6f2;
+  --color-mist-200: #e7e4dc;
+  --color-mist-400: #a6ada3;
+  --color-mist-600: #5f675c;
+
+  --color-ink: #2b2b2b;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-lift: 0 1px 0 rgba(43, 43, 43, 0.04), 0 12px 32px -12px rgba(43, 43, 43, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(111, 175, 66, 0.35), 0 16px 48px -16px rgba(78, 138, 46, 0.5);
+
+  --container-page: 1280px;
+}
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }

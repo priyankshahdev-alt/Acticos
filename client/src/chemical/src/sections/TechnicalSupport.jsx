@@ -1,6 +1,6 @@
-import ProcessSteps from '@/animations/ProcessSteps';
-import Reveal from '@/animations/Reveal';
-import Button from '@/components/Button';
+import ProcessSteps from '@chemical/animations/ProcessSteps';
+import Reveal from '@chemical/animations/Reveal';
+import Button from '@chemical/components/Button';
 
 const STEPS = [
   { title: 'Understand', text: 'We learn the formulation, the format and what the product must deliver.' },

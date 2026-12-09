@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import PageHero from '@/components/PageHero';
-import ApplicationVisual from '@/components/ApplicationVisual';
-import ProductCard from '@/components/ProductCard';
-import Button from '@/components/Button';
-import Seo from '@/components/Seo';
-import { Loading, ErrorState, EmptyState } from '@/components/States';
-import GsapRevealGrid from '@/animations/GsapRevealGrid';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import PageHero from '@chemical/components/PageHero';
+import ApplicationVisual from '@chemical/components/ApplicationVisual';
+import ProductCard from '@chemical/components/ProductCard';
+import Button from '@chemical/components/Button';
+import Seo from '@chemical/components/Seo';
+import { Loading, ErrorState, EmptyState } from '@chemical/components/States';
+import GsapRevealGrid from '@chemical/animations/GsapRevealGrid';
 
 const STEPS = ['Application', 'Formulation goal', 'Matches'];
 

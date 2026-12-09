@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
-import { admin } from '@/services/admin';
-import { useAsync } from '@/hooks/useAsync';
-import { useAuth } from '@/hooks/useAuth';
-import { Loading, ErrorState, EmptyState } from '@/components/States';
-import Button from '@/components/Button';
+import { admin } from '@chemical/services/admin';
+import { useAsync } from '@chemical/hooks/useAsync';
+import { useAuth } from '@chemical/hooks/useAuth';
+import { Loading, ErrorState, EmptyState } from '@chemical/components/States';
+import Button from '@chemical/components/Button';
 
 const TYPES = [
   ['TDS', 'TDS'],

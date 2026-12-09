@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
-import { catalogue } from '@/services/catalogue';
-import { useAsync } from '@/hooks/useAsync';
-import { isMissing } from '@/utils/format';
-import PageHero from '@/components/PageHero';
-import ProductCard from '@/components/ProductCard';
-import Reveal from '@/animations/Reveal';
-import Button from '@/components/Button';
-import { ErrorState } from '@/components/States';
-import Seo from '@/components/Seo';
-import { SITE } from '@/config/site';
+import { catalogue } from '@chemical/services/catalogue';
+import { useAsync } from '@chemical/hooks/useAsync';
+import { isMissing } from '@chemical/utils/format';
+import PageHero from '@chemical/components/PageHero';
+import ProductCard from '@chemical/components/ProductCard';
+import Reveal from '@chemical/animations/Reveal';
+import Button from '@chemical/components/Button';
+import { ErrorState } from '@chemical/components/States';
+import Seo from '@chemical/components/Seo';
+import { SITE } from '@chemical/config/site';
 
 export default function ProductDetail({ slug }) {
   const { data: p, loading, error, reload } = useAsync(() => catalogue.product(slug), [slug]);

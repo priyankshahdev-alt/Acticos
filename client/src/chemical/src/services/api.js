@@ -1,4 +1,4 @@
-import { API_URL } from '@/config/site';
+import { API_URL } from '@chemical/config/site';
 
 export class ApiError extends Error {
   constructor(message, status, code, details) {

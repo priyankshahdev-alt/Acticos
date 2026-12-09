@@ -1,4 +1,4 @@
-import { useProductActions } from '@/providers/ProductActionsProvider';
+import { useProductActions } from '@chemical/providers/ProductActionsProvider';
 
 export default function ProductActions({ product, className = '' }) {
   const { openQuickView, toggleCompare, isCompared, canAddCompare } = useProductActions();

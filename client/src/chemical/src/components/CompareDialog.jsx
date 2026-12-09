@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { useProductActions } from '@/providers/ProductActionsProvider';
+import { useProductActions } from '@chemical/providers/ProductActionsProvider';
 
 const list = (values) => (values?.length ? values.join(', ') : '—');
 

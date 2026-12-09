@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { useProductActions } from '@/providers/ProductActionsProvider';
+import { useProductActions } from '@chemical/providers/ProductActionsProvider';
 
 export default function CompareBar() {
   const { compare, removeCompare, clearCompare, openCompare } = useProductActions();

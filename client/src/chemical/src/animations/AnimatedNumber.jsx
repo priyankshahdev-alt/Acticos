@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate } from 'motion/react';
-import useMotionEnabled from '@/hooks/useMotionEnabled';
+import useMotionEnabled from '@chemical/hooks/useMotionEnabled';
 
 // Smoothly animates between numeric values (result counts, stats).
 export default function AnimatedNumber({ value = 0, className = '' }) {

@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
-import { admin } from '@/services/admin';
-import { useAsync } from '@/hooks/useAsync';
-import { Loading, ErrorState, EmptyState } from '@/components/States';
+import { admin } from '@chemical/services/admin';
+import { useAsync } from '@chemical/hooks/useAsync';
+import { Loading, ErrorState, EmptyState } from '@chemical/components/States';
 
 const TITLES = { quotes: 'Quote Requests', samples: 'Sample Requests', technical: 'Technical Enquiries', contact: 'Contact Messages' };
 
