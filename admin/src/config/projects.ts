@@ -99,7 +99,10 @@ export const PROJECTS: Project[] = [
         label: "Contact settings",
         description: "Phone, email and address shown in the footer/contact page.",
         path: infotechOverview,
-        extract: (data) => data.settings ?? {},
+        extract: (data) =>
+          Array.isArray(data.settings)
+            ? Object.fromEntries(data.settings.map((row: any) => [row.key, row.value]))
+            : data.settings ?? {},
         custom: "settings",
         update: { path: () => "/api/infotech/admin/settings", method: "PUT" },
       },
@@ -204,7 +207,10 @@ export const PROJECTS: Project[] = [
         path: "/api/sports/fees",
         idKey: "id",
         columns: ["id", "tournamentId", "label", "amount", "status"],
-        create: { path: "/api/sports/fees", template: { label: "", amount: 0, status: "pending" } },
+        create: {
+          path: "/api/sports/fees",
+          template: { tournamentId: "", amount: 0, status: "pending", currency: "INR" },
+        },
         update: { path: (row) => `/api/sports/fees/${row.id}`, method: "PATCH" },
         remove: { path: (row) => `/api/sports/fees/${row.id}` },
       },
@@ -225,8 +231,8 @@ export const PROJECTS: Project[] = [
         label: "Media",
         path: "/api/sports/media",
         idKey: "id",
-        columns: ["id", "title", "category", "url", "createdAt"],
-        create: { path: "/api/sports/media", template: { title: "", url: "", category: "general" } },
+        columns: ["id", "name", "category", "url", "createdAt"],
+        create: { path: "/api/sports/media", template: { name: "", url: "", category: "general" } },
         remove: { path: (row) => `/api/sports/media/${row.id}` },
       },
       {
@@ -273,7 +279,7 @@ export const PROJECTS: Project[] = [
         key: "products",
         label: "Products",
         path: "/api/international/admin/products?pageSize=200",
-        extract: (data) => data.items ?? [],
+        extract: (data) => (Array.isArray(data) ? data : data.items ?? []),
         idKey: "id",
         columns: ["id", "name", "code", "status", "categoryId", "updatedAt"],
         create: {

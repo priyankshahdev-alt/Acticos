@@ -1,0 +1,6 @@
+{
+  "name": "Acticos Group",
+  "description": "One group. Multiple possibilities. Multi-vertical enterprise across Sports & Events, Infotech, and International Chemical Distribution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

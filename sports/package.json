@@ -4,8 +4,9 @@
   "version": "0.1.0",
   "description": "ACTICOS Sports and Events — client and API development workspace",
   "scripts": {
-    "start": "node scripts/start.mjs",
-    "dev": "node scripts/start.mjs",
+    "start": "npm --prefix client run dev",
+    "dev": "npm --prefix client run dev",
+    "dev:legacy": "node scripts/start.mjs",
     "install:all": "npm --prefix server install && npm --prefix client install",
     "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
     "build": "npm --prefix client run build",
