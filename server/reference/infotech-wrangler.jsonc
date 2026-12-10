@@ -34,8 +34,8 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "acticos-db",
-			"database_id": "be0f80bc-2fba-4863-bce7-6f26130bca41"
+			"database_name": "infotech",
+			"database_id": "662020e0-1bc5-482c-941b-441ebb3d24b1"
 		}
 	]
 }

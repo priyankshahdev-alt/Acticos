@@ -4,7 +4,7 @@ These files were copied out of the three original server folders before the
 merged server replaced them. They are kept so the data migration can still use
 the Cloudflare D1 database IDs and the original helper scripts.
 
-- `infotech-wrangler.jsonc` — D1 binding and ID for `acticos-db`.
+- `infotech-wrangler.jsonc` — D1 binding and ID for `infotech`.
 - `international-wrangler.jsonc` — D1 binding and ID for `acticos-prod`.
 - `sports-drizzle.config.ts` — the original Drizzle config for the Sports schema.
 - `infotech-scripts/` — the original DB/realtime/storage smoke tests.

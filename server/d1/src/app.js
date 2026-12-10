@@ -52,7 +52,7 @@ export function createHostApp() {
   const international = honoAdapter(internationalApp, internationalBindings);
   const raw = express.raw({ type: () => true, limit: "15mb" });
 
-  // Acticos Infotech (D1: acticos-db) — Express routes.
+  // Acticos Infotech (D1: infotech) — Express routes.
   if (flag("ENABLE_INFOTECH")) {
     app.use("/api/infotech", infotech);
   } else {

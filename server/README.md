@@ -109,7 +109,7 @@ psql "$DATABASE_URL_UNPOOLED" \
 
 ```bash
 # From the original project folders
-npx wrangler d1 export acticos-db --remote --output=infotech-d1.sql
+npx wrangler d1 export infotech --remote --output=infotech-d1.sql
 npx wrangler d1 export acticos-prod --remote \
   --config international/apps/api/wrangler.jsonc \
   --output=international-d1.sql
