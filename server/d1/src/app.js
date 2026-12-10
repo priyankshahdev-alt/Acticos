@@ -23,6 +23,28 @@ function internationalBindings() {
   };
 }
 
+function flag(name) {
+  return String(cfEnv[name] ?? "true").toLowerCase() !== "false";
+}
+
+function disabledModule(label) {
+  return (req, res) => {
+    const origin = req.headers.origin;
+    if (origin) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Allow-Credentials", "true");
+    }
+    res.status(503).json({
+      success: false,
+      error: {
+        code: "MODULE_DISABLED",
+        message: `${label} API is temporarily disabled.`,
+      },
+    });
+  };
+}
+
 export function createHostApp() {
   const app = express();
 
@@ -31,11 +53,19 @@ export function createHostApp() {
   const raw = express.raw({ type: () => true, limit: "15mb" });
 
   // Acticos Infotech (D1: acticos-db) — Express routes.
-  app.use("/api/infotech", infotech);
+  if (flag("ENABLE_INFOTECH")) {
+    app.use("/api/infotech", infotech);
+  } else {
+    app.use("/api/infotech", disabledModule("Infotech"));
+  }
 
   // Acticos International / chemical (D1: acticos-prod) — Hono routes.
-  app.use("/api/international", raw, international);
-  app.get("/sitemap.xml", international);
+  if (flag("ENABLE_INTERNATIONAL")) {
+    app.use("/api/international", raw, international);
+    app.get("/sitemap.xml", international);
+  } else {
+    app.use("/api/international", disabledModule("International"));
+  }
 
   app.use((req, res) => {
     res.status(404).json({

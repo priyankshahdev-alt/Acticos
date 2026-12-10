@@ -19,6 +19,9 @@
   ],
   "vars": {
     "NODE_ENV": "production",
+    "ENABLE_INFOTECH": "false",
+    "ENABLE_SPORTS": "false",
+    "ENABLE_INTERNATIONAL": "true",
     "CLIENT_ORIGIN": "https://acticosinternational.com,https://www.acticosinternational.com,https://acticosinfotech.com,https://www.acticosinfotech.com",
     "MAIL_FROM": "Acticos Infotech LLP <no-reply@acticosinfotech.com>",
     "OWNER_EMAIL": "hello@acticosinfotech.com",

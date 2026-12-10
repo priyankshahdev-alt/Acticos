@@ -47,7 +47,26 @@ async function proxySports(request) {
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
-    if (pathname.startsWith("/api/sports/")) {
+    if (pathname === "/api/sports" || pathname.startsWith("/api/sports/")) {
+      if (String(env.ENABLE_SPORTS ?? "true").toLowerCase() === "false") {
+        const origin = request.headers.get("Origin");
+        const headers = { "Content-Type": "application/json" };
+        if (origin) {
+          headers["Access-Control-Allow-Origin"] = origin;
+          headers["Access-Control-Allow-Credentials"] = "true";
+          headers["Vary"] = "Origin";
+        }
+        return new Response(
+          JSON.stringify({
+            success: false,
+            error: {
+              code: "MODULE_DISABLED",
+              message: "Sports API is temporarily disabled.",
+            },
+          }),
+          { status: 503, headers },
+        );
+      }
       return proxySports(request);
     }
     return expressHandler.fetch(request, env, ctx);
