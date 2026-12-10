@@ -66,7 +66,7 @@ export default function App() {
             >
               <h1 className="text-[clamp(2.65rem,5.2vw,4.25rem)] font-extrabold leading-[1.05] tracking-[-0.02em]">
                 <span className="block text-[#0A0A0A]">One group</span>
-                <span className="mt-2 block text-[#C8FF63]">Multiple possibilities</span>
+                <span className="mt-2 block text-[#0A0A0A]">Multiple possibilities</span>
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-600 sm:text-lg">
                 Three specialized operating companies delivering championship sporting events,
