@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /chemical/admin
+Disallow: /sports-events/admin
+Disallow: /infotech/admin
+
+Sitemap: https://acticosinternational.com/sitemap.xml

@@ -17,8 +17,14 @@
     "allowJs": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": [
-        "./*"
+      "@chemical/*": [
+        "./src/chemical/*"
+      ],
+      "@sports/*": [
+        "./src/sports/*"
+      ],
+      "@infotech/*": [
+        "./src/infotech/*"
       ]
     },
     "allowImportingTsExtensions": true,

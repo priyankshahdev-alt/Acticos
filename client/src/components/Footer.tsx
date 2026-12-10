@@ -46,18 +46,21 @@ export function Footer({ onNavigate }: FooterProps) {
             <div>
               <p className="mb-4 font-semibold text-[#0A0A0A]">Divisions</p>
               <ul className="space-y-3 text-neutral-500">
-                {DIVISIONS.map((division) => (
-                  <li key={division.id}>
-                    <a
-                      href={division.websiteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`rounded transition-colors hover:text-[#C8FF63] ${FOCUS_RING}`}
-                    >
-                      {division.brandPrefix} {division.title}
-                    </a>
-                  </li>
-                ))}
+                {DIVISIONS.map((division) => {
+                  const isInternal = division.websiteUrl.startsWith('/');
+                  return (
+                    <li key={division.id}>
+                      <a
+                        href={division.websiteUrl}
+                        target={isInternal ? undefined : '_blank'}
+                        rel={isInternal ? undefined : 'noopener noreferrer'}
+                        className={`rounded transition-colors hover:text-[#C8FF63] ${FOCUS_RING}`}
+                      >
+                        {division.brandPrefix} {division.title}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 

@@ -31,7 +31,10 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        // Each merged app keeps its own `@app/...` imports.
+        '@chemical': path.resolve(__dirname, 'src/chemical'),
+        '@sports': path.resolve(__dirname, 'src/sports'),
+        '@infotech': path.resolve(__dirname, 'src/infotech'),
       },
     },
     server: {
@@ -40,6 +43,20 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      proxy: {
+        '/api': {
+          target: 'http://localhost:8787',
+          changeOrigin: true,
+        },
+      },
+    },
+    preview: {
+      proxy: {
+        '/api': {
+          target: 'http://localhost:8787',
+          changeOrigin: true,
+        },
+      },
     },
   };
 });

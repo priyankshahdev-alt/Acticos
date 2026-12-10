@@ -1,0 +1,47 @@
+{
+  "name": "acticos-merged-api",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "workers_dev": true,
+  "send_email": [{ "name": "EMAIL" }],
+  "d1_databases": [
+    {
+      "binding": "INFOTECH_DB",
+      "database_name": "acticos-db",
+      "database_id": "be0f80bc-2fba-4863-bce7-6f26130bca41"
+    },
+    {
+      "binding": "INTERNATIONAL_DB",
+      "database_name": "acticos-prod",
+      "database_id": "f0ae889a-cd55-4afc-9366-f32b32bb6079"
+    }
+  ],
+  "vars": {
+    "NODE_ENV": "production",
+    "CLIENT_ORIGIN": "https://acticosinternational.com,https://www.acticosinternational.com,https://acticosinfotech.com,https://www.acticosinfotech.com",
+    "MAIL_FROM": "Acticos Infotech LLP <no-reply@acticosinfotech.com>",
+    "OWNER_EMAIL": "hello@acticosinfotech.com",
+    "ADMIN_EMAIL": "admin@acticosinfotech.com",
+    "ADMIN_PASSWORD": "Acticos@2026",
+    "ADMIN_SECRET": "acticos-infotech-admin-2026",
+    "CORS_ORIGINS": "https://acticosinternational.com,https://www.acticosinternational.com",
+    "PUBLIC_SITE_URL": "https://acticosinternational.com",
+    "JWT_EXPIRES_IN": "8h",
+    "CLOUDINARY_CLOUD_NAME": "dtd7q0yi",
+    "CLOUDINARY_FOLDER": "acticos"
+  },
+  "routes": [
+    { "pattern": "acticosinternational.com/api/international/*", "zone_name": "acticosinternational.com" },
+    { "pattern": "www.acticosinternational.com/api/international/*", "zone_name": "acticosinternational.com" },
+    { "pattern": "acticosinternational.com/api/infotech/*", "zone_name": "acticosinternational.com" },
+    { "pattern": "www.acticosinternational.com/api/infotech/*", "zone_name": "acticosinternational.com" },
+    { "pattern": "acticosinternational.com/api/sports/*", "zone_name": "acticosinternational.com" },
+    { "pattern": "www.acticosinternational.com/api/sports/*", "zone_name": "acticosinternational.com" },
+    { "pattern": "acticosinternational.com/sitemap.xml", "zone_name": "acticosinternational.com" },
+    { "pattern": "www.acticosinternational.com/sitemap.xml", "zone_name": "acticosinternational.com" }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

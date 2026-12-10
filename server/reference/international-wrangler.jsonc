@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "acticos-prod",
-      "database_id": "c07129eb-0c6d-40d6-9ebf-d618dedb3f7f",
+      "database_id": "f0ae889a-cd55-4afc-9366-f32b32bb6079",
       "migrations_dir": "migrations"
     }
   ],
