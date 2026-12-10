@@ -47,6 +47,15 @@ export const env = {
     seedPassword: str(process.env.ADMIN_SEED_PASSWORD, "ChangeMe!Acticos2026"),
   },
 
+  // Module kill switches. Set to false to keep the server running while
+  // returning 503 for that namespace. Flip back to true and restart to
+  // re-enable it.
+  modules: {
+    infotech: bool(process.env.ENABLE_INFOTECH, true),
+    sports: bool(process.env.ENABLE_SPORTS, true),
+    international: bool(process.env.ENABLE_INTERNATIONAL, true),
+  },
+
   infotech: {
     adminEmail: str(process.env.INFOTECH_ADMIN_EMAIL) || str(process.env.ADMIN_EMAIL, "admin@acticosinfotech.com"),
     adminPassword: str(process.env.INFOTECH_ADMIN_PASSWORD) || str(process.env.ADMIN_PASSWORD, "Acticos@2026"),

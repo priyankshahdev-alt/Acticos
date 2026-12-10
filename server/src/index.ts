@@ -51,6 +51,18 @@ function buildInternationalBindings(pool: ReturnType<typeof getPool>) {
   };
 }
 
+function disabledModule(label: string) {
+  return (_req: express.Request, res: express.Response) => {
+    res.status(503).json({
+      success: false,
+      error: {
+        code: "MODULE_DISABLED",
+        message: `${label} API is temporarily disabled.`,
+      },
+    });
+  };
+}
+
 async function main() {
   const pool = getPool();
 
@@ -59,15 +71,14 @@ async function main() {
 
   // Infotech keeps its own connection so its unqualified SQL can be pinned to
   // the infotech schema.
-  await connectInfotechDatabase();
-  await seedInfotech();
-
-  if (env.sports.autoSeed) {
-    await seedSports(pool);
+  if (env.modules.infotech) {
+    await connectInfotechDatabase();
+    await seedInfotech();
   }
 
-  const sportsBindings = createSportsBindings(pool);
-  const internationalBindings = buildInternationalBindings(pool);
+  if (env.modules.sports && env.sports.autoSeed) {
+    await seedSports(pool);
+  }
 
   const app = express();
   app.disable("x-powered-by");
@@ -96,7 +107,17 @@ async function main() {
         success: true,
         status: "ok",
         database: "up",
-        services: ["infotech", "international", "sports", "admin"],
+        services: [
+          ...(env.modules.infotech ? ["infotech"] : []),
+          ...(env.modules.international ? ["international"] : []),
+          ...(env.modules.sports ? ["sports"] : []),
+          "admin",
+        ],
+        modules: {
+          infotech: env.modules.infotech ? "enabled" : "disabled",
+          international: env.modules.international ? "enabled" : "disabled",
+          sports: env.modules.sports ? "enabled" : "disabled",
+        },
         timestamp: new Date().toISOString(),
       });
     } catch (error) {
@@ -112,15 +133,34 @@ async function main() {
   app.use("/api/admin", cors(corsOptions), express.json({ limit: "15mb" }), adminRoutes);
 
   // Hono sub-apps receive the raw body; they parse JSON/multipart themselves.
-  app.use("/api/sports", raw, honoAdapter(sportsApp, () => sportsBindings as unknown as Record<string, unknown>));
-  app.use(
-    "/api/international",
-    raw,
-    honoAdapter(internationalApp, () => internationalBindings as unknown as Record<string, unknown>),
-  );
+  if (env.modules.sports) {
+    const sportsBindings = createSportsBindings(pool);
+    app.use(
+      "/api/sports",
+      raw,
+      honoAdapter(sportsApp, () => sportsBindings as unknown as Record<string, unknown>),
+    );
+  } else {
+    app.use("/api/sports", cors(corsOptions), disabledModule("Sports"));
+  }
+
+  if (env.modules.international) {
+    const internationalBindings = buildInternationalBindings(pool);
+    app.use(
+      "/api/international",
+      raw,
+      honoAdapter(internationalApp, () => internationalBindings as unknown as Record<string, unknown>),
+    );
+  } else {
+    app.use("/api/international", cors(corsOptions), disabledModule("International"));
+  }
 
   // Infotech owns its JSON body parser and CORS policy.
-  app.use("/api/infotech", createInfotechApp());
+  if (env.modules.infotech) {
+    app.use("/api/infotech", createInfotechApp());
+  } else {
+    app.use("/api/infotech", cors(corsOptions), disabledModule("Infotech"));
+  }
 
   app.use((req, res) => {
     res.status(404).json({ success: false, error: { message: `Route not found: ${req.method} ${req.path}` } });
@@ -138,7 +178,11 @@ async function main() {
   const server = app.listen(env.port, () => {
     console.log(`[api] Acticos merged server listening on http://localhost:${env.port}`);
     console.log(`[api] database: ${env.databaseUrl ? "Neon Postgres" : "NOT CONFIGURED"}`);
-    console.log("[api] mounts: /api/infotech /api/international /api/sports /api/admin");
+    console.log(
+      `[api] modules: infotech=${env.modules.infotech ? "enabled" : "disabled"} ` +
+        `international=${env.modules.international ? "enabled" : "disabled"} ` +
+        `sports=${env.modules.sports ? "enabled" : "disabled"}`,
+    );
   });
 
   const shutdown = (signal: string) => {

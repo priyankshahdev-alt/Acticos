@@ -51,6 +51,20 @@ Required:
 Optional: SMTP, Resend/Brevo, S3/Neon Object Storage, Cloudinary, Turnstile,
 Neon Realtime.
 
+## Temporarily disabling a module
+
+Use the module switches in `server/.env`:
+
+```env
+ENABLE_INFOTECH=false
+ENABLE_SPORTS=false
+ENABLE_INTERNATIONAL=true
+```
+
+A disabled namespace returns HTTP `503` with code `MODULE_DISABLED`; the rest of
+the server keeps running. Flip the flag back to `true` and restart. The current
+state is also reported by `GET /api/health` under `modules`.
+
 ## Run
 
 ```bash
