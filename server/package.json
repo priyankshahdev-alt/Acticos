@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Single merged API server for Acticos Infotech, Acticos International and ACTICOS Sports & Events.",
+  "description": "API server for Acticos International.",
   "engines": {
     "node": "22.x"
   },
@@ -11,7 +11,6 @@
     "dev": "tsx watch src/index.ts",
     "start": "node --import tsx src/index.ts",
     "migrate": "node --import tsx scripts/migrate.mjs",
-    "seed:admin": "node --import tsx scripts/seed-admin.mjs",
     "import:d1": "node --import tsx scripts/import-d1.mjs",
     "smoke": "node scripts/smoke.mjs",
     "typecheck": "tsc --noEmit"

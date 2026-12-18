@@ -2,18 +2,10 @@ import cors from "cors";
 import express from "express";
 
 import { env } from "./env.js";
-import { adminRoutes } from "./admin/routes.js";
-import { seedDefaultAdmin } from "./admin/store.js";
 import { honoAdapter } from "./adapters/hono.js";
 import { getPool, closePool } from "./db/pool.js";
 import { runMigrations } from "./db/migrate.js";
 import { createS3Bucket } from "./storage/s3.js";
-import { createApp as createInfotechApp } from "./modules/infotech/app.js";
-import { connectDatabase as connectInfotechDatabase } from "./modules/infotech/config/db.js";
-import { seedDefaultsIfEmpty as seedInfotech } from "./modules/infotech/config/seed.js";
-import { apiApp as sportsApp } from "./modules/sports/index.js";
-import { createBindings as createSportsBindings } from "./modules/sports/env.js";
-import { seedDatabase as seedSports } from "./modules/sports/db/seed.js";
 import { app as internationalApp } from "./modules/international/app.js";
 
 const corsOptions: cors.CorsOptions = {
@@ -67,18 +59,6 @@ async function main() {
   const pool = getPool();
 
   await runMigrations(pool);
-  await seedDefaultAdmin();
-
-  // Infotech keeps its own connection so its unqualified SQL can be pinned to
-  // the infotech schema.
-  if (env.modules.infotech) {
-    await connectInfotechDatabase();
-    await seedInfotech();
-  }
-
-  if (env.modules.sports && env.sports.autoSeed) {
-    await seedSports(pool);
-  }
 
   const app = express();
   app.disable("x-powered-by");
@@ -89,13 +69,10 @@ async function main() {
   app.get("/", (_req, res) => {
     res.json({
       success: true,
-      service: "acticos-merged-api",
+      service: "acticos-international-api",
       endpoints: {
         health: "/api/health",
-        infotech: "/api/infotech",
         international: "/api/international",
-        sports: "/api/sports",
-        admin: "/api/admin",
       },
     });
   });
@@ -108,15 +85,10 @@ async function main() {
         status: "ok",
         database: "up",
         services: [
-          ...(env.modules.infotech ? ["infotech"] : []),
           ...(env.modules.international ? ["international"] : []),
-          ...(env.modules.sports ? ["sports"] : []),
-          "admin",
         ],
         modules: {
-          infotech: env.modules.infotech ? "enabled" : "disabled",
           international: env.modules.international ? "enabled" : "disabled",
-          sports: env.modules.sports ? "enabled" : "disabled",
         },
         timestamp: new Date().toISOString(),
       });
@@ -130,20 +102,7 @@ async function main() {
     }
   });
 
-  app.use("/api/admin", cors(corsOptions), express.json({ limit: "15mb" }), adminRoutes);
-
   // Hono sub-apps receive the raw body; they parse JSON/multipart themselves.
-  if (env.modules.sports) {
-    const sportsBindings = createSportsBindings(pool);
-    app.use(
-      "/api/sports",
-      raw,
-      honoAdapter(sportsApp, () => sportsBindings as unknown as Record<string, unknown>),
-    );
-  } else {
-    app.use("/api/sports", cors(corsOptions), disabledModule("Sports"));
-  }
-
   if (env.modules.international) {
     const internationalBindings = buildInternationalBindings(pool);
     app.use(
@@ -153,13 +112,6 @@ async function main() {
     );
   } else {
     app.use("/api/international", cors(corsOptions), disabledModule("International"));
-  }
-
-  // Infotech owns its JSON body parser and CORS policy.
-  if (env.modules.infotech) {
-    app.use("/api/infotech", createInfotechApp());
-  } else {
-    app.use("/api/infotech", cors(corsOptions), disabledModule("Infotech"));
   }
 
   app.use((req, res) => {
@@ -176,12 +128,10 @@ async function main() {
   });
 
   const server = app.listen(env.port, () => {
-    console.log(`[api] Acticos merged server listening on http://localhost:${env.port}`);
+    console.log(`[api] Acticos International server listening on http://localhost:${env.port}`);
     console.log(`[api] database: ${env.databaseUrl ? "Neon Postgres" : "NOT CONFIGURED"}`);
     console.log(
-      `[api] modules: infotech=${env.modules.infotech ? "enabled" : "disabled"} ` +
-        `international=${env.modules.international ? "enabled" : "disabled"} ` +
-        `sports=${env.modules.sports ? "enabled" : "disabled"}`,
+      `[api] modules: international=${env.modules.international ? "enabled" : "disabled"}`,
     );
   });
 

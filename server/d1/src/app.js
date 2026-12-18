@@ -2,8 +2,6 @@ import express from "express";
 import { env as cfEnv } from "cloudflare:workers";
 
 import { honoAdapter } from "../adapters/hono.js";
-import { createApp as createInfotechApp } from "../modules/infotech/app.js";
-import { ensureReady } from "../modules/infotech/bootstrap.js";
 import { app as internationalApp } from "../modules/international/app.js";
 
 function internationalBindings() {
@@ -48,16 +46,8 @@ function disabledModule(label) {
 export function createHostApp() {
   const app = express();
 
-  const infotech = createInfotechApp({ beforeReady: ensureReady });
   const international = honoAdapter(internationalApp, internationalBindings);
   const raw = express.raw({ type: () => true, limit: "15mb" });
-
-  // Acticos Infotech (D1: infotech) — Express routes.
-  if (flag("ENABLE_INFOTECH")) {
-    app.use("/api/infotech", infotech);
-  } else {
-    app.use("/api/infotech", disabledModule("Infotech"));
-  }
 
   // Acticos International / chemical (D1: acticos-prod) — Hono routes.
   if (flag("ENABLE_INTERNATIONAL")) {

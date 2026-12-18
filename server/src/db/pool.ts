@@ -38,8 +38,8 @@ export function getPool(): pg.Pool {
     max: Number.isFinite(max) && max > 0 ? max : 10,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 15_000,
-    // International still uses unqualified table names. Sports (Drizzle) and
-    // admin queries are schema-qualified, so this default is safe for them.
+    // International uses unqualified table names. Admin queries are
+    // schema-qualified, so this default is safe for them.
     options: "-c search_path=international,public",
   });
 

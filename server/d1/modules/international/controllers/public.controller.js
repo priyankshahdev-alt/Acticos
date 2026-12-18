@@ -132,27 +132,13 @@ export async function sitemap(c) {
   ];
 
   const CHEMICAL = '/chemical';
-  const OTHER_PAGES = [
-    '/infotech',
-    '/infotech/newsroom',
-    '/infotech/book-a-demo',
-    '/sports-events',
-    '/sports-events/tournaments',
-    '/sports-events/business-verticals',
-    '/sports-events/services',
-    '/sports-events/about',
-    '/sports-events/news',
-    '/sports-events/images',
-    '/sports-events/contact',
-    '/sports-events/bapl',
-  ];
   const urls = [
     { loc: '/' },
-    ...staticPaths.map((path) => ({ loc: path ? `${CHEMICAL}${path}` : `${CHEMICAL}/` })),
-    ...OTHER_PAGES.map((loc) => ({ loc })),
-    ...categories.map((row) => ({ loc: `${CHEMICAL}/products/${row.slug}` })),
-    ...applications.map((row) => ({ loc: `${CHEMICAL}/applications/${row.slug}` })),
-    ...products.map((row) => ({ loc: `${CHEMICAL}/products/${row.slug}`, lastmod: row.updatedAt })),
+    ...staticPaths.map((path) => ({ loc: path ? path : '/' })),
+    { loc: `${CHEMICAL}/` },
+    ...categories.map((row) => ({ loc: `/products/${row.slug}` })),
+    ...applications.map((row) => ({ loc: `/applications/${row.slug}` })),
+    ...products.map((row) => ({ loc: `/products/${row.slug}`, lastmod: row.updatedAt })),
   ];
 
   const base = env.PUBLIC_SITE_URL.replace(/\/$/, '');
